@@ -32,6 +32,12 @@ def wind_power(wind_speed_mps, rotor_radius_m, air_density_kg_m3=1.225, power_co
         raise ValueError("wind_power exceeds numeric limits") from exc
     return _number(result, "wind_power result")
 
+def mechanical_power_from_torque(torque_nm, rotor_rpm):
+    """Return shaft power in watts from torque (N·m) and speed (RPM)."""
+    torque = _positive(torque_nm, "torque_nm", allow_zero=True)
+    rpm = _positive(rotor_rpm, "rotor_rpm", allow_zero=True)
+    return _number(torque * (2 * math.pi * rpm / 60), "mechanical power result")
+
 def controller_error(expected, actual):
     """Absolute percent error. 0 vs 0 is 0; nonzero vs 0 is undefined."""
     expected = _positive(expected, "expected", allow_zero=True)
