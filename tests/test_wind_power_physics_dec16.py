@@ -3,9 +3,9 @@ from engitest.calculations import wind_power
 
 
 def test_power_is_linear_in_air_density_and_power_coefficient():
-    reference = wind_power(12, 35, air_density_kg_m3=1.2, power_coefficient=0.3)
-    assert wind_power(12, 35, air_density_kg_m3=2.4, power_coefficient=0.3) == pytest.approx(2 * reference)
-    assert wind_power(12, 35, air_density_kg_m3=1.2, power_coefficient=0.6) == pytest.approx(2 * reference)
+    reference = wind_power(12, 35, air_density_kg_m3=1.2, power_coefficient=0.25)
+    assert wind_power(12, 35, air_density_kg_m3=2.4, power_coefficient=0.25) == pytest.approx(2 * reference)
+    assert wind_power(12, 35, air_density_kg_m3=1.2, power_coefficient=0.5) == pytest.approx(2 * reference)
 
 
 def test_betz_limit_is_inclusive_but_values_above_it_are_rejected():
